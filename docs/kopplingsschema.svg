@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="590" viewBox="0 0 1100 590" role="img" aria-labelledby="title desc">
   <title id="title">Koppling mellan D1 mini och digital LDR-ljussensormodul</title>
-  <desc id="desc">D1 mini 3V3 kopplas till sensorns VCC med röd ledning. G eller GND kopplas till GND med svart ledning. D4, som är GPIO2, kopplas till digitalutgången DO, D0 eller digital OUT med blå ledning. D1 mini matas via USB. AO och 5V används inte. Stiftens läge är schematiskt; följ märkningen på respektive kort.</desc>
+  <desc id="desc">Sensorn matas med 3,3–5 V. Välj antingen D1 minis 3V3- eller 5V-stift och koppla till sensorns VCC med röd ledning. G eller GND kopplas till GND med svart ledning. D4, som är GPIO2, kopplas till digitalutgången DO, D0 eller digital OUT med blå ledning. D1 mini matas via USB. AO lämnas oansluten. Stiftens läge är schematiskt; följ märkningen på respektive kort.</desc>
   <defs>
     <style>
       text { font-family: Arial, Helvetica, sans-serif; fill: #183044; }
@@ -14,7 +14,7 @@
   </defs>
   <rect width="1100" height="590" rx="20" fill="#f4f7fa"/>
   <text x="55" y="58" class="title">D1 mini + ljussensor</text>
-  <text x="55" y="91" class="body">Tre ledningar. Sensorn drivs med 3,3 V från kortet.</text>
+  <text x="55" y="91" class="body">Sensormatning: 3,3–5 V från kortet.</text>
 
   <rect x="55" y="128" width="325" height="324" rx="18" fill="#e2eef9" stroke="#3973a5" stroke-width="2"/>
   <text x="80" y="168" class="heading">D1 mini</text>
@@ -24,10 +24,10 @@
   <text x="80" y="299" class="small">Till datorn vid uppladdning.</text>
   <text x="80" y="325" class="small">Till USB-strömadapter</text>
   <text x="80" y="349" class="small">vid vanlig användning.</text>
-  <text x="80" y="415" class="small">Använd inte kortets 5V-stift.</text>
+  <text x="80" y="415" class="small">Välj en matningsanslutning.</text>
 
   <rect x="290" y="215" width="90" height="42" rx="7" fill="white" stroke="#c23c39" stroke-width="2"/>
-  <text x="335" y="243" text-anchor="middle" class="label">3V3</text>
+  <text x="335" y="243" text-anchor="middle" class="small">3V3 / 5V</text>
   <rect x="290" y="285" width="90" height="42" rx="7" fill="white" stroke="#263747" stroke-width="2"/>
   <text x="335" y="313" text-anchor="middle" class="label">G</text>
   <rect x="290" y="355" width="90" height="42" rx="7" fill="white" stroke="#166cb0" stroke-width="2"/>
@@ -52,11 +52,11 @@
   <text x="745" y="431" class="small">AO lämnas oansluten om det finns.</text>
 
   <path d="M380 236H720" class="wire" stroke="#c23c39"/>
-  <text x="550" y="223" text-anchor="middle" class="body">3,3 V · ström</text>
+  <text x="550" y="223" text-anchor="middle" class="body">3,3 V eller 5 V · ström</text>
   <path d="M380 306H720" class="wire" stroke="#263747"/>
   <text x="550" y="293" text-anchor="middle" class="body">GND · gemensam jord</text>
-  <path d="M380 376H720" class="wire" stroke="#166cb0"/>
   <text x="550" y="363" text-anchor="middle" class="body">Digital signal · GPIO2</text>
+  <path d="M380 376H720" class="wire" stroke="#166cb0"/>
   <g fill="white" stroke-width="3">
     <circle cx="380" cy="236" r="6" stroke="#c23c39"/><circle cx="720" cy="236" r="6" stroke="#c23c39"/>
     <circle cx="380" cy="306" r="6" stroke="#263747"/><circle cx="720" cy="306" r="6" stroke="#263747"/>

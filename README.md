@@ -66,7 +66,21 @@ const char* password = "MittWifiLosenord";
 
 Ladda upp programmet igen efter varje ändring av uppgifterna. `secrets.h` är undantagen från Git och ska inte delas.
 
-## 5. Ladda upp programmet
+## 5. Kontrollera elmätarens impulstal
+
+**imp** betyder impulser, alltså blinkningar. **1000 imp/kWh** betyder 1000 blinkningar per förbrukad kilowattimme. Programmet använder impulstalet och tiden mellan blinkningarna för att beräkna aktuell effekt i kW.
+
+1. Läs märkningen vid elmätarens pulslampa, exempelvis **1000 imp/kWh**.
+2. Öppna **`secrets.h`** och sätt `impulsesPerKWh` till samma tal:
+
+```cpp
+const unsigned long impulsesPerKWh = 1000;
+```
+
+3. För **10000 imp/kWh**, byt `1000` till `10000`. Värdet måste vara större än noll.
+4. Spara filen och ladda upp programmet igen.
+
+## 6. Ladda upp programmet
 
 1. Anslut D1 mini till datorn via USB, utan sensorn ansluten.
 2. Välj kortets COM-port under **Tools → Port**.
@@ -74,7 +88,7 @@ Ladda upp programmet igen efter varje ändring av uppgifterna. `secrets.h` är u
 4. Klicka på **Verify** (bocken) för att kontrollera koden.
 5. Klicka på **Upload** (högerpilen) och vänta tills uppladdningen är klar utan fel.
 
-## 6. Öppna webbsidan
+## 7. Öppna webbsidan
 
 1. Öppna **Tools → Serial Monitor** och välj **9600 baud**.
 2. Tryck på kortets **RST/Reset**-knapp.
@@ -84,21 +98,21 @@ Ladda upp programmet igen efter varje ändring av uppgifterna. `secrets.h` är u
 
 Om mDNS-namnet inte fungerar, använd IP-adressen från Serial Monitor, exempelvis **`http://192.168.1.123/`**. Använd din egen adress och **http**, inte https.
 
-## 7. Koppla sensorn
+## 8. Koppla sensorn
 
-Dra ur USB-kabeln före inkoppling. Sensorn kan drivas med **3,3–5 V**. Schemat använder **3,3 V**, vilket passar [D1 minis signalnivå](https://www.wemos.cc/en/latest/d1/d1_mini_3.1.0.html). Vid 5 V matning behöver en eventuell 5 V-signal från sensorn nivåanpassas till 3,3 V.
+Dra ur USB-kabeln före inkoppling. **Sensormatning: 3,3–5 V.** Välj antingen kortets 3V3- eller 5V-stift.
 
 ![Kopplingsschema för D1 mini och ljussensor](docs/kopplingsschema.svg)
 
 | D1 mini | Sensor |
 | --- | --- |
-| **3V3** | **VCC / +** |
+| **3V3 eller 5V** | **VCC / +** |
 | **G / GND** | **GND / −** |
 | **D4 (GPIO2)** | **DO / D0**, eller **OUT om utgången är digital** |
 
 Koden använder GPIO2, som heter **D4** på kortet. Använd digitalutgången; lämna eventuell **AO** oansluten. OceanLabz-guidens A0-koppling gäller inte denna kod.
 
-## 8. Placera och justera sensorn
+## 9. Placera och justera sensorn
 
 1. Fäst sensorn utanpå elmätaren, riktad mot pulslampan för förbrukning. Öppna inte elmätaren.
 2. Skärma av omgivande ljus och anslut USB-strömmen.
@@ -106,18 +120,6 @@ Koden använder GPIO2, som heter **D4** på kortet. Använd digitalutgången; l�
 4. Vänta på minst två blinkningar. Kontrollera att `Frekvens:` och `Kilowatt:` visas i Serial Monitor och att webbsidan uppdateras.
 
 Efter installationen kan kortet drivas med en USB-strömadapter.
-
-## 9. Kontrollera elmätarens impulstal
-
-Programmet förutsätter **1000 imp/kWh**. Kontrollera märkningen vid elmätarens pulslampa.
-
-Om mätaren har ett annat impulstal, ändra nämnaren på denna rad i `Energi_Web_Diagram.ino` och ladda upp igen:
-
-```cpp
-kilowatts = totalRisesPerHour / 1000.0;
-```
-
-Exempel: för **10000 imp/kWh**, byt `1000.0` till `10000.0`.
 
 Diagrammet sparar en punkt per minut och visar upp till 60 punkter. Historiken försvinner vid omstart. Senaste kW-värdet ligger kvar om blinkningarna upphör.
 

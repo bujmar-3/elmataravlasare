@@ -8,6 +8,8 @@
 #include <Timezone.h>
 #include "secrets.h"
 
+static_assert(impulsesPerKWh > 0, "impulsesPerKWh must be greater than zero");
+
 // Skapa en webbserverinstans
 ESP8266WebServer server(80);
 
@@ -32,7 +34,7 @@ unsigned long lastTime = 0;  // Tid för senaste signaländringen
 unsigned long currentTime = 0;  // Tid för nuvarande signaländring
 float frequency = 0;  // Frekvens i Hz
 unsigned long totalRisesPerHour = 0;  // Antal signaländringar per timme
-float kilowatts = 0;  // Kilowatt (1 kW = 1000 signaländringar per timme)
+float kilowatts = 0;  // Aktuell effekt i kW
 const int dataPointUpdateFrequency = 1; //Hur långt imellan utläsning av datapunkt för diagram
 static unsigned long lastUpdateTime = 0;
 
@@ -258,7 +260,7 @@ void loop() {
       unsigned long period = currentTime - lastTime;
       frequency = 1000000.0 / period;
       totalRisesPerHour = frequency * 3600;
-      kilowatts = totalRisesPerHour / 1000.0;
+      kilowatts = totalRisesPerHour / static_cast<float>(impulsesPerKWh);
 
       Serial.print("Frekvens: ");
       Serial.print(frequency);
